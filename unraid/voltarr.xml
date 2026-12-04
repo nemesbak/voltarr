@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>voltarr</Name>
-  <Repository>ghcr.io/nemesbak/voltarr:latest</Repository>
-  <Registry>https://github.com/nemesbak/voltarr/pkgs/container/voltarr</Registry>
+  <Repository>nemesbak/voltarr:latest</Repository>
+  <Registry>https://hub.docker.com/r/nemesbak/voltarr</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
   <Support>https://github.com/nemesbak/voltarr/issues</Support>
