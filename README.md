@@ -27,7 +27,7 @@ docker run -d --name voltarr --restart unless-stopped \
   -p 8095:8095 -p 3493:3493 \
   -v /path/to/voltarr:/config \
   -e DEVICE_NAME="My server" -e TZ=Europe/Madrid \
-  nemesbak/voltarr:latest        # or ghcr.io/nemesbak/voltarr:latest
+  ghcr.io/nemesbak/voltarr:latest   # also on Docker Hub: nemesbak/voltarr
 ```
 Open `http://SERVER:8095`.
 

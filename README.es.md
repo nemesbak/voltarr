@@ -18,7 +18,7 @@ Antes desactiva el demonio de SAI de Unraid (Settings → UPS Settings → *Star
 
 **Docker**:
 ```bash
-docker run -d --name voltarr --restart unless-stopped --device /dev/bus/usb   -p 8095:8095 -p 3493:3493 -v /ruta/voltarr:/config   -e DEVICE_NAME="Mi servidor" -e NOTIFY_LANG=es -e TZ=Europe/Madrid nemesbak/voltarr:latest
+docker run -d --name voltarr --restart unless-stopped --device /dev/bus/usb   -p 8095:8095 -p 3493:3493 -v /ruta/voltarr:/config   -e DEVICE_NAME="Mi servidor" -e NOTIFY_LANG=es -e TZ=Europe/Madrid ghcr.io/nemesbak/voltarr:latest
 ```
 Abre `http://SERVIDOR:8095`. Las opciones están en el [README en inglés](README.md#options-all-optional).
 
