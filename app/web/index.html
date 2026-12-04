@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0d10">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.json">
+<title>Voltarr</title>
+<style>
+:root{--bg:#0c0d10;--card:#14161b;--card2:#191c22;--line:#23262e;--line2:#2c3039;--text:#efefef;--text2:#9c9c9c;--text3:#6f737c;
+  --series:#338ced;--good:#0aac23;--warning:#fbb315;--critical:#eb6263;--r:18px}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+.num{font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:38px;height:38px;border-radius:10px}
+h1{font-size:17px;font-weight:600;margin:0;letter-spacing:-.01em}.sub{color:var(--text2);font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px #0aac2322}
+.dot.warn{background:var(--warning);box-shadow:0 0 0 4px #fbb31522;animation:pulse 1.4s infinite}.dot.bad{background:var(--critical);box-shadow:0 0 0 4px #eb626322}
+@keyframes pulse{50%{opacity:.35}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.grid{display:grid;gap:14px}.hero{grid-template-columns:300px 1fr}@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.ring{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.ring svg{width:200px;height:200px}
+.pct{font-size:46px;font-weight:650;letter-spacing:-.03em}.pct small{font-size:20px;color:var(--text2);font-weight:500;margin-left:2px}
+.lbl{color:var(--text2);font-size:12.5px;letter-spacing:.02em}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px;margin-bottom:22px}
+.node{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;min-width:0}
+.node .t{font-size:12px;color:var(--text2);margin-bottom:4px}.node .v{font-size:18px;font-weight:600}.node .s{font-size:12px;color:var(--text3)}.node.off{opacity:.45}
+.wire{width:54px;height:2px;background:var(--line2);position:relative;overflow:hidden;border-radius:2px}
+.wire i{position:absolute;top:0;left:-30%;width:30%;height:2px;background:var(--series);border-radius:2px;animation:run 1.6s linear infinite}.wire.stop i{display:none}
+@keyframes run{to{left:100%}}@media(max-width:560px){.wire{width:18px}.node .v{font-size:15px}}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:560px){.metrics{grid-template-columns:repeat(2,1fr)}}
+.m{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+.m .v{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:2px}.m .v span{font-size:13px;color:var(--text2);font-weight:500;margin-left:3px}.m .s{font-size:12px;color:var(--text3);margin-top:2px}
+h2{font-size:14px;font-weight:600;margin:0}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:5px 12px;border-radius:7px;font-size:12.5px;color:var(--text2)}.seg button[aria-pressed=true]{background:#262a33;color:var(--text)}
+.charts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:820px){.charts{grid-template-columns:1fr}}
+.g .title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.g .title b{font-size:13px;font-weight:500;color:var(--text2)}.g .title .num{font-size:13px}
+.g svg{width:100%;height:120px;display:block;overflow:visible}.g .axis{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:6px}
+.tip{position:fixed;pointer-events:none;background:#1f232b;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:12px;display:none;z-index:9;box-shadow:0 8px 24px #0008;white-space:nowrap}.tip .h{color:var(--text2);margin-bottom:2px}
+.ev{list-style:none;margin:0;padding:0}.ev li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.ev li:first-child{border-top:0}
+.ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);font-size:15px}
+.ev .q{font-weight:500;font-size:14px}.ev .n{color:var(--text3);font-size:12.5px}.ev .d{text-align:right;font-size:13px}.ev .d small{display:block;color:var(--text3);font-size:12px}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}@media(max-width:560px){.spec{grid-template-columns:1fr}}
+.spec div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}.spec div span:first-child{color:var(--text2)}
+.two{grid-template-columns:1.25fr 1fr}@media(max-width:820px){.two{grid-template-columns:1fr}}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:#f3f4f6;color:#0c0d10;font-weight:600;font-size:13.5px}
+.btn.sec{background:var(--card2);color:var(--text);border:1px solid var(--line2)}.btn[disabled]{opacity:.45;cursor:default}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.note{color:var(--text3);font-size:12px;margin-top:22px;text-align:center}.note a{color:var(--text2)}
+.sum{display:flex;gap:26px;margin-bottom:6px;flex-wrap:wrap}.sum .v{font-size:20px;font-weight:600}.empty{color:var(--text3);font-size:13px;padding:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="/icon.svg" alt=""><div><h1 id="title">Voltarr</h1><div class="sub" id="model">—</div></div></div>
+    <div class="pill" role="status"><span class="dot" id="dot"></span><span id="statusTxt">…</span></div>
+  </header>
+
+  <section class="grid hero">
+    <div class="card ring">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="84" fill="none" stroke="#23262e" stroke-width="12"/>
+        <circle id="arc" cx="100" cy="100" r="84" fill="none" stroke="var(--good)" stroke-width="12" stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="527.8" transform="rotate(-90 100 100)" style="transition:stroke-dashoffset .8s ease,stroke .4s"/>
+        <foreignObject x="20" y="58" width="160" height="90"><div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center">
+          <div class="pct num" id="pct">—<small>%</small></div><div class="lbl" id="pctTxt"></div></div></foreignObject>
+      </svg>
+      <div class="lbl num" id="runtime">—</div>
+    </div>
+    <div class="card">
+      <div class="flow">
+        <div class="node" id="nGrid"><div class="t" data-i="grid"></div><div class="v num" id="fGrid">—</div><div class="s num" id="fGridS">—</div></div>
+        <div class="wire" id="w1"><i></i></div>
+        <div class="node"><div class="t" data-i="ups"></div><div class="v num" id="fUps">—</div><div class="s" id="fUpsS">—</div></div>
+        <div class="wire" id="w2"><i></i></div>
+        <div class="node"><div class="t" id="devName">—</div><div class="v num" id="fDev">—</div><div class="s num" id="fDevS">—</div></div>
+      </div>
+      <div class="metrics">
+        <div class="m"><div class="lbl" data-i="input"></div><div class="v num" id="mIn">—</div><div class="s num" id="mInS">—</div></div>
+        <div class="m"><div class="lbl" data-i="output"></div><div class="v num" id="mOut">—</div><div class="s num" id="mOutS">—</div></div>
+        <div class="m"><div class="lbl" data-i="load"></div><div class="v num" id="mLoad">—</div><div class="s num" id="mLoadS">—</div></div>
+        <div class="m"><div class="lbl" data-i="battery"></div><div class="v num" id="mBat">—</div><div class="s num" id="mBatS">—</div></div>
+        <div class="m"><div class="lbl" data-i="runtimeL"></div><div class="v num" id="mRt">—</div><div class="s" id="mRtS">—</div></div>
+        <div class="m"><div class="lbl" id="m6L"></div><div class="v num" id="m6">—</div><div class="s" id="m6S">—</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:14px">
+    <div class="head"><h2 data-i="history"></h2>
+      <div class="seg" role="group"><button data-r="24h" aria-pressed="true">24 h</button><button data-r="7d" aria-pressed="false" data-i="d7"></button><button data-r="30d" aria-pressed="false" data-i="d30"></button><button data-r="1y" aria-pressed="false" data-i="y1"></button></div>
+    </div>
+    <div class="charts"><div class="g" id="gBat"></div><div class="g" id="gLoad"></div><div class="g" id="gIn"></div></div>
+  </section>
+
+  <section class="grid two" style="margin-top:14px">
+    <div class="card">
+      <div class="head"><h2 data-i="events"></h2></div>
+      <div class="sum">
+        <div><div class="lbl" data-i="outages30"></div><div class="v num" id="sOut">—</div></div>
+        <div><div class="lbl" data-i="time30"></div><div class="v num" id="sTime">—</div></div>
+        <div><div class="lbl" data-i="lastOutage"></div><div class="v num" id="sLast">—</div></div>
+      </div>
+      <ul class="ev" id="events"></ul>
+    </div>
+    <div class="card">
+      <div class="head"><h2 data-i="device"></h2></div>
+      <div class="spec" id="spec"></div>
+      <div class="actions">
+        <button class="btn" id="bTest" data-i="testBtn"></button>
+        <button class="btn sec" id="bConfirm" hidden data-i="confirm"></button>
+        <span class="sub" id="testMsg"></span>
+      </div>
+      <div class="sub" style="margin-top:10px" data-i="testNote"></div>
+    </div>
+  </section>
+  <p class="note"><span data-i="foot"></span> · <a href="/api/raw" target="_blank">NUT raw</a> · <a href="https://github.com/nemesbak/voltarr" target="_blank">Voltarr</a></p>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const ES = (navigator.language || "en").toLowerCase().startsWith("es");
+const L = ES ? {
+  grid: "Red eléctrica", ups: "SAI", input: "Entrada", output: "Salida", load: "Carga", battery: "Batería", runtimeL: "Autonomía estimada",
+  history: "Historial", d7: "7 días", d30: "30 días", y1: "1 año", events: "Eventos", outages30: "Cortes (30 días)", time30: "Sin luz (30 días)",
+  lastOutage: "Último corte", device: "Equipo", testBtn: "Prueba de batería", confirm: "Confirmar", sure: "¿Seguro?",
+  testNote: "La prueba la hace el propio SAI unos segundos sobre la batería; no apaga nada.",
+  foot: "El historial lo guarda Voltarr; el SAI no guarda el suyo", online: "Con luz · todo bien", charging: "Con luz · cargando",
+  onbatt: "Sin luz", low: "Batería baja", nodata: "Sin datos del SAI", offline: "Sin conexión", chargingS: "cargando", discharging: "descargando",
+  full: "batería llena", onBatS: "tirando de batería", noPower: "Sin luz", rtLeft: "Autonomía", min: "min", shutdown: "Apagado automático",
+  shutdownS: "o al avisar batería baja", temp: "Temperatura", nominal: "nominal", lowV: "baja", ofW: "de", calc: "calculada por NUT",
+  calcAh: "calculada con", noData: "Aún no hay datos suficientes", noEvents: "Sin eventos todavía", inProgress: "en curso", minL: "mín.",
+  testing: "Prueba en marcha…", testOk: "Prueba en marcha: el resultado sale en Eventos en ~90 s", fail: "No se pudo", gridV: "Tensión de red",
+  ev: {outage: "Corte de luz", lowbatt: "Batería baja", test: "Prueba de batería", start: "Voltarr arrancó"},
+  sp: ["Modelo", "Fabricante", "Potencia", "Tensión nominal", "Baterías", "Bus de batería", "Firmware", "Conexión", "Número de serie", "Instaladas"]
+} : {
+  grid: "Utility power", ups: "UPS", input: "Input", output: "Output", load: "Load", battery: "Battery", runtimeL: "Estimated runtime",
+  history: "History", d7: "7 days", d30: "30 days", y1: "1 year", events: "Events", outages30: "Outages (30 days)", time30: "On battery (30 days)",
+  lastOutage: "Last outage", device: "Device", testBtn: "Battery test", confirm: "Confirm", sure: "Sure?",
+  testNote: "The UPS runs a short test on the battery itself; nothing is turned off.",
+  foot: "History is kept by Voltarr; the UPS keeps none", online: "Online · all good", charging: "Online · charging",
+  onbatt: "On battery", low: "Low battery", nodata: "No data from the UPS", offline: "Offline", chargingS: "charging", discharging: "discharging",
+  full: "battery full", onBatS: "running on battery", noPower: "No power", rtLeft: "Runtime", min: "min", shutdown: "Auto shutdown",
+  shutdownS: "or on low battery", temp: "Temperature", nominal: "nominal", lowV: "low", ofW: "of", calc: "calculated by NUT",
+  calcAh: "calculated with", noData: "Not enough data yet", noEvents: "No events yet", inProgress: "ongoing", minL: "min",
+  testing: "Test running…", testOk: "Test running: result shows up in Events in ~90 s", fail: "Could not do it", gridV: "Grid voltage",
+  ev: {outage: "Power outage", lowbatt: "Low battery", test: "Battery test", start: "Voltarr started"},
+  sp: ["Model", "Manufacturer", "Power", "Nominal voltage", "Batteries", "Battery bus", "Firmware", "Connection", "Serial", "Installed"]
+};
+document.documentElement.lang = ES ? "es" : "en";
+document.querySelectorAll("[data-i]").forEach(n => n.textContent = L[n.dataset.i]);
+const $ = id => document.getElementById(id), loc = ES ? "es-ES" : "en-GB";
+const fmt = (n, d = 0) => n == null || isNaN(n) ? "—" : Number(n).toLocaleString(loc, {minimumFractionDigits: d, maximumFractionDigits: d});
+const when = t => new Date(t * 1000).toLocaleString(loc, {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
+const dur = s => s < 60 ? `${s} s` : s < 3600 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s` : `${Math.floor(s / 3600)} h ${Math.floor(s % 3600 / 60)} min`;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+let range = "24h";
+
+function paint(e) {
+  const fl = e.flags || [], ob = fl.includes("OB"), lb = fl.includes("LB"), ch = fl.includes("CHRG");
+  const ok = e.ok && Date.now() / 1000 - e.ts < 60, name = [e.manufacturer, e.model].filter(Boolean).join(" ") || "UPS";
+  document.title = `${e.charge ?? "—"} % · Voltarr`;
+  $("model").textContent = `${name}${e.va_nominal ? ` · ${e.va_nominal} VA` : ""}${e.w_nominal ? ` / ${e.w_nominal} W` : ""}`;
+  $("dot").className = "dot" + (!ok || lb ? " bad" : ob ? " warn" : "");
+  $("statusTxt").textContent = !e.ts ? L.offline : !ok ? L.nodata : lb ? L.low : ob ? `${L.onbatt} · ${fmt(e.out_min, 1)} min` : ch ? L.charging : L.online;
+  const p = e.charge ?? 0;
+  $("arc").style.strokeDashoffset = 527.8 * (1 - p / 100);
+  $("arc").style.stroke = lb || p < 30 ? "var(--critical)" : ob || p < 60 ? "var(--warning)" : "var(--good)";
+  $("pct").innerHTML = `${fmt(e.charge)}<small>%</small>`;
+  $("pctTxt").textContent = ob ? L.discharging : ch ? L.chargingS : L.battery.toLowerCase();
+  $("runtime").textContent = `${L.rtLeft} ~${fmt(e.runtime_min)} ${L.min}`;
+  $("fGrid").textContent = ob ? L.noPower : `${fmt(e.input_v)} V`;
+  $("fGridS").textContent = ob || e.input_hz == null ? "—" : `${fmt(e.input_hz, 1)} Hz`;
+  $("nGrid").classList.toggle("off", ob); $("w1").classList.toggle("stop", ob);
+  $("fUps").textContent = e.battery_v != null ? `${fmt(e.battery_v, 1)} V` : `${fmt(e.charge)} %`;
+  $("fUpsS").textContent = ob ? L.onBatS : ch ? L.chargingS : L.full;
+  $("devName").textContent = e.device_name || "Server";
+  $("fDev").textContent = e.watts != null ? `${fmt(e.watts)} W` : `${fmt(e.load)} %`;
+  $("fDevS").textContent = e.output_v != null ? `${fmt(e.output_v)} V${e.output_hz != null ? ` · ${fmt(e.output_hz, 1)} Hz` : ""}` : "—";
+  $("mIn").innerHTML = ob ? "—" : `${fmt(e.input_v)}<span>V</span>`; $("mInS").textContent = ob ? L.noPower : e.input_hz != null ? `${fmt(e.input_hz, 1)} Hz` : "";
+  $("mOut").innerHTML = `${fmt(e.output_v)}<span>V</span>`;
+  $("mOutS").textContent = [e.output_hz != null ? `${fmt(e.output_hz, 1)} Hz` : "", e.output_v_nominal ? `${L.nominal} ${e.output_v_nominal} V` : ""].filter(Boolean).join(" · ");
+  $("mLoad").innerHTML = `${fmt(e.load)}<span>%</span>`; $("mLoadS").textContent = e.watts != null ? `≈ ${fmt(e.watts)} W ${L.ofW} ${e.w_nominal} W` : "";
+  $("mBat").innerHTML = `${fmt(e.battery_v, 1)}<span>V</span>`;
+  $("mBatS").textContent = [e.battery_v_nominal ? `${L.nominal} ${fmt(e.battery_v_nominal)} V` : "", e.battery_v_low ? `${L.lowV} ${fmt(e.battery_v_low, 1)} V` : ""].filter(Boolean).join(" · ");
+  $("mRt").innerHTML = `~${fmt(e.runtime_min)}<span>${L.min}</span>`; $("mRtS").textContent = e.battery_ah ? `${L.calcAh} ${fmt(e.battery_ah)} Ah` : L.calc;
+  if (e.temperature != null) { $("m6L").textContent = L.temp; $("m6").innerHTML = `${fmt(e.temperature, 1)}<span>°C</span>`; $("m6S").textContent = ""; }
+  else { $("m6L").textContent = L.shutdown; $("m6").innerHTML = e.shutdown_after_min ? `${fmt(e.shutdown_after_min)}<span>${L.min}</span>` : "—"; $("m6S").textContent = L.shutdownS; }
+  const rows = [[L.sp[0], e.model], [L.sp[1], e.manufacturer], [L.sp[2], e.va_nominal ? `${e.va_nominal} VA${e.w_nominal ? ` · ${e.w_nominal} W` : ""}` : null],
+    [L.sp[3], e.output_v_nominal ? `${e.output_v_nominal} V` : null], [L.sp[4], e.battery_ah ? `${fmt(e.battery_ah)} Ah` : null],
+    [L.sp[5], e.battery_v_nominal ? `${fmt(e.battery_v_nominal)} V` : null], [L.sp[6], e.firmware], [L.sp[7], `USB · ${e.driver || "NUT"}`],
+    [L.sp[8], e.serial], [L.sp[9], e.battery_installed]].filter(r => r[1]);
+  $("spec").innerHTML = rows.map(([a, b]) => `<div><span>${a}</span><span class="num">${esc(b)}</span></div>`).join("");
+  $("bTest").disabled = ob || !e.can_test || e.testing;
+  if (e.testing) $("testMsg").textContent = L.testing;
+}
+
+function chart(node, data, key, title, unit, min, max, dec = 0) {
+  const W = 300, H = 120, pad = 4, pts = data.filter(d => d[key] != null), last = pts.length ? pts[pts.length - 1][key] : null;
+  node.innerHTML = `<div class="title"><b>${title}</b><span class="num">${fmt(last, dec)} ${unit}</span></div>`;
+  if (pts.length < 2) { node.innerHTML += `<div class="empty">${L.noData}</div>`; return; }
+  const t0 = data[0].t, t1 = data[data.length - 1].t, X = t => (t - t0) / Math.max(t1 - t0, 1) * W;
+  const Y = v => H - pad - (Math.min(Math.max(v, min), max) - min) / (max - min) * (H - pad * 2);
+  const step = (t1 - t0) / Math.max(data.length - 1, 1);
+  const bands = data.filter(d => d.outage).map(d => `<rect x="${X(d.t) - 1}" y="0" width="${Math.max(X(d.t + step) - X(d.t), 2)}" height="${H}" fill="#fbb31526"/>`).join("");
+  const line = pts.map((d, i) => `${i ? "L" : "M"}${X(d.t).toFixed(1)},${Y(d[key]).toFixed(1)}`).join("");
+  const area = `${line}L${X(pts[pts.length - 1].t).toFixed(1)},${H}L${X(pts[0].t).toFixed(1)},${H}Z`, id = "gr" + key;
+  const grid = [0.25, 0.5, 0.75].map(f => `<line x1="0" x2="${W}" y1="${H * f}" y2="${H * f}" stroke="#23262e"/>`).join("");
+  node.innerHTML += `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${title}">
+    <defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#338ced" stop-opacity=".28"/><stop offset="1" stop-color="#338ced" stop-opacity="0"/></linearGradient></defs>
+    ${grid}${bands}<path d="${area}" fill="url(#${id})"/><path d="${line}" fill="none" stroke="#338ced" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+    <line class="x" x1="0" x2="0" y1="0" y2="${H}" stroke="#9c9c9c" vector-effect="non-scaling-stroke" visibility="hidden"/>
+    <circle class="p" r="4" fill="#338ced" stroke="#14161b" stroke-width="2" visibility="hidden"/><rect width="${W}" height="${H}" fill="transparent"/></svg>
+    <div class="axis"><span>${when(t0)}</span><span>${min}–${max} ${unit}</span><span>${when(t1)}</span></div>`;
+  const svg = node.querySelector("svg"), x = svg.querySelector(".x"), p = svg.querySelector(".p"), tip = $("tip");
+  svg.addEventListener("pointermove", ev => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
+    let b = pts[0]; for (const d of pts) if (Math.abs(X(d.t) - px) < Math.abs(X(b.t) - px)) b = d;
+    x.setAttribute("x1", X(b.t)); x.setAttribute("x2", X(b.t)); x.setAttribute("visibility", "visible");
+    p.setAttribute("cx", X(b.t)); p.setAttribute("cy", Y(b[key])); p.setAttribute("visibility", "visible");
+    tip.innerHTML = `<div class="h">${when(b.t)}${b.outage ? ` · ${L.onbatt.toLowerCase()}` : ""}</div><b class="num">${fmt(b[key], dec)} ${unit}</b>`;
+    tip.style.display = "block"; tip.style.left = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (ev.clientY - 44) + "px";
+  });
+  svg.addEventListener("pointerleave", () => { x.setAttribute("visibility", "hidden"); p.setAttribute("visibility", "hidden"); tip.style.display = "none"; });
+}
+
+async function loadHistory() {
+  const d = await (await fetch("/api/history?r=" + range)).json();
+  chart($("gBat"), d, "charge", L.battery, "%", 0, 100);
+  chart($("gLoad"), d, "load", L.load, "%", 0, 100);
+  const vs = d.map(x => x.input_v).filter(v => v != null && v > 80);
+  const lo = vs.length ? Math.floor(Math.min(...vs) / 5) * 5 - 5 : 210, hi = vs.length ? Math.ceil(Math.max(...vs) / 5) * 5 + 5 : 250;
+  chart($("gIn"), d.map(x => ({...x, input_v: x.input_v != null && x.input_v < 80 ? null : x.input_v})), "input_v", L.gridV, "V", lo, hi);
+}
+
+const ICON = {outage: "⚡", lowbatt: "🪫", test: "🧪", start: "▶︎"};
+async function loadEvents() {
+  const d = await (await fetch("/api/events")).json();
+  $("sOut").textContent = d.outages30; $("sTime").textContent = d.seconds30 ? dur(d.seconds30) : "0 min"; $("sLast").textContent = d.last_outage ? when(d.last_outage) : "—";
+  $("events").innerHTML = d.events.slice(0, 40).map(e => {
+    const du = e.end ? dur(e.end - e.start) : e.kind === "outage" ? L.inProgress : "";
+    const bt = e.charge_min != null ? `${L.minL} ${e.charge_min} %` : e.battery_v_min != null ? `${L.minL} ${fmt(e.battery_v_min, 1)} V` : "";
+    return `<li><div class="ico">${ICON[e.kind] || "•"}</div><div><div class="q">${L.ev[e.kind] || esc(e.kind)}</div><div class="n">${esc(e.note)}</div></div>
+      <div class="d num">${when(e.start)}<small>${[du, bt].filter(Boolean).join(" · ")}</small></div></li>`;
+  }).join("") || `<li><div class="empty">${L.noEvents}</div></li>`;
+}
+
+async function loadStatus() {
+  try { paint(await (await fetch("/api/status")).json()); }
+  catch { $("statusTxt").textContent = L.offline; $("dot").className = "dot bad"; }
+}
+
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
+  range = b.dataset.r; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b)); loadHistory();
+});
+$("bTest").onclick = () => { $("bConfirm").hidden = false; $("testMsg").textContent = L.sure; };
+$("bConfirm").onclick = async () => {
+  $("bConfirm").hidden = true; $("bTest").disabled = true; $("testMsg").textContent = L.testing;
+  try { const r = await fetch("/api/test", {method: "POST"}), j = await r.json(); $("testMsg").textContent = r.ok ? L.testOk : (j.error || L.fail); }
+  catch { $("testMsg").textContent = L.fail; }
+  setTimeout(loadEvents, 95000);
+};
+loadStatus(); loadHistory(); loadEvents();
+setInterval(loadStatus, 5000); setInterval(() => { loadHistory(); loadEvents(); }, 60000);
+</script>
+</body>
+</html>

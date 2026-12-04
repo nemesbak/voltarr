@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>voltarr</Name>
+  <Repository>nemesbak/voltarr:latest</Repository>
+  <Registry>https://hub.docker.com/r/nemesbak/voltarr</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/nemesbak/voltarr/issues</Support>
+  <Project>https://github.com/nemesbak/voltarr</Project>
+  <Overview>Voltarr: a tiny, good-looking UPS monitor. Plug your UPS by USB into the server and Voltarr finds it by itself (NUT inside: APC, Eaton, CyberPower, Riello, Salicru, Phasak, Ablerex, any USB HID or Megatec UPS...). Live dashboard, history (24 h / 7 d / 30 d / 1 y), outage log, battery test, Telegram or webhook alerts, and a NUT server on 3493 so Unraid, Synology or Home Assistant can shut down on low battery.</Overview>
+  <Category>Tools: Status:Stable</Category>
+  <WebUI>http://[IP]:[PORT:8095]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/nemesbak/voltarr/main/unraid/voltarr.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/nemesbak/voltarr/main/unraid/voltarr.png</Icon>
+  <ExtraParams>--device /dev/bus/usb --restart unless-stopped</ExtraParams>
+  <Config Name="Web UI" Target="8095" Default="8095" Mode="tcp" Description="Dashboard" Type="Port" Display="always" Required="true" Mask="false">8095</Config>
+  <Config Name="NUT server" Target="3493" Default="3493" Mode="tcp" Description="NUT for other clients on your LAN (user monitor / NUT_PASSWORD)" Type="Port" Display="always" Required="true" Mask="false">3493</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/voltarr" Mode="rw" Description="NUT config (auto-generated, editable) and history database" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/voltarr</Config>
+  <Config Name="Device name" Target="DEVICE_NAME" Default="Unraid" Mode="" Description="What the UPS powers, shown in the dashboard" Type="Variable" Display="always" Required="false" Mask="false">Unraid</Config>
+  <Config Name="Telegram bot token" Target="TELEGRAM_BOT_TOKEN" Default="" Mode="" Description="Optional: alerts on outage / power back / low battery / test" Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Telegram chat id" Target="TELEGRAM_CHAT_ID" Default="" Mode="" Description="Optional" Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Webhook URL" Target="WEBHOOK_URL" Default="" Mode="" Description="Optional JSON POST on every alert (ntfy, Gotify, Home Assistant, n8n...)" Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Alert language" Target="NOTIFY_LANG" Default="en|es" Mode="" Description="en or es" Type="Variable" Display="always" Required="false" Mask="false">en</Config>
+  <Config Name="NUT password" Target="NUT_PASSWORD" Default="monitor" Mode="" Description="Password of the read-only NUT user 'monitor'" Type="Variable" Display="advanced" Required="false" Mask="true">monitor</Config>
+  <Config Name="Real battery Ah" Target="BATTERY_AH_REAL" Default="" Mode="" Description="If you replaced the batteries with bigger ones (e.g. 9 instead of 7), runtime is scaled" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Batteries installed" Target="BATTERY_INSTALLED" Default="" Mode="" Description="YYYY-MM-DD: reminds you to replace them after BATTERY_LIFE_YEARS" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Battery life (years)" Target="BATTERY_LIFE_YEARS" Default="3" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="false">3</Config>
+  <Config Name="Monthly battery test" Target="MONTHLY_TEST" Default="true|false" Mode="" Description="Day 1 of each month at 11:00" Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Shutdown after (min)" Target="SHUTDOWN_AFTER_MIN" Default="" Mode="" Description="Only shown in the dashboard: set the same value in the host shutdown script / Unraid UPS settings" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Driver (manual)" Target="UPS_DRIVER" Default="" Mode="" Description="Leave empty to auto-detect. e.g. usbhid-ups, nutdrv_qx, riello_usb, blazer_usb" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Driver options" Target="UPS_OPTIONS" Default="" Mode="" Description="Extra ups.conf lines separated by ';'" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="UPS name" Target="UPS_NAME" Default="ups" Mode="" Description="NUT name (ups@IP:3493)" Type="Variable" Display="advanced" Required="false" Mask="false">ups</Config>
+  <Config Name="TZ" Target="TZ" Default="Europe/Madrid" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="false">Europe/Madrid</Config>
+</Container>
