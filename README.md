@@ -3,6 +3,10 @@
 <p align="center">A tiny, good-looking UPS monitor. Plug the UPS in by USB — Voltarr finds it by itself.</p>
 <p align="center"><a href="README.es.md">Español</a></p>
 
+<p align="center"><img src="docs/dashboard-en.png" alt="Voltarr dashboard" width="820"></p>
+<p align="center"><img src="docs/mobile.png" alt="Voltarr mobile" width="240"></p>
+
+- **Languages**: English, Español, Français, Deutsch, Italiano, Português (follows your browser, selector in the header); alerts via `NOTIFY_LANG`.
 - **Zero config**: `nut-scanner` detects the USB UPS and writes the NUT config for you (APC, Eaton, CyberPower, Riello, Salicru, Phasak, Ablerex, any USB HID or Megatec/Q1 UPS… everything NUT supports).
 - **Dashboard**: battery ring, grid → UPS → server flow, input/output voltage & Hz, load in W, runtime, battery voltage.
 - **History** it keeps itself (most UPSes keep none): 24 h / 7 d / 30 d / 1 y charts with outage bands.
@@ -10,7 +14,7 @@
 - **Battery test** button + an automatic monthly test, with a warning when the battery starts to wear out.
 - **Alerts** to Telegram and/or any webhook (ntfy, Gotify, Home Assistant, n8n…), in English or Spanish.
 - **NUT server on 3493**, so Unraid, Synology, Home Assistant or `upsmon` can shut down on low battery.
-- English / Spanish UI, installable as a PWA. ~65 MB image, amd64 + arm64.
+- Installable as a PWA. ~65 MB image, amd64 + arm64.
 
 ## Install
 
@@ -38,7 +42,9 @@ Open `http://SERVER:8095`.
 | `DEVICE_NAME` | `Server` | What the UPS powers (shown in the dashboard) |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | — | Telegram alerts |
 | `WEBHOOK_URL` | — | JSON POST on every alert |
-| `NOTIFY_LANG` | `en` | `en` / `es` |
+| `NOTIFY_LANG` | `en` | `en` `es` `fr` `de` `it` `pt` |
+| `NUT_HOST`, `NUT_PORT` | local | Read a UPS from another NUT server (Synology, Pi, NUT plugin…); no USB needed |
+| `NUT_ADMIN_USER`, `NUT_ADMIN_PASSWORD` | — | Remote mode only: enables the battery test |
 | `MONTHLY_TEST` | `true` | Battery test on day 1 of each month at 11:00 |
 | `BATTERY_AH_REAL` | — | Real Ah if you put bigger batteries in (runtime is scaled) |
 | `BATTERY_INSTALLED` | — | `YYYY-MM-DD`; reminder after `BATTERY_LIFE_YEARS` (3) |

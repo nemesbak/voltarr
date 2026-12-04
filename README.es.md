@@ -3,12 +3,16 @@
 <p align="center">Monitor de SAI pequeño y bonito. Conecta el SAI por USB y Voltarr lo encuentra solo.</p>
 <p align="center"><a href="README.md">English</a></p>
 
+<p align="center"><img src="docs/dashboard-es.png" alt="Voltarr dashboard" width="820"></p>
+<p align="center"><img src="docs/mobile.png" alt="Voltarr mobile" width="240"></p>
+
+- **Idiomas**: English, Español, Français, Deutsch, Italiano, Português (según el navegador, con selector arriba); avisos con `NOTIFY_LANG`.
 - **Sin configurar nada**: detecta el SAI por USB y escribe la configuración de NUT (APC, Eaton, CyberPower, Riello, Salicru, Phasak, Ablerex… todo lo que soporta NUT).
 - **Panel**: batería, flujo red → SAI → servidor, tensión y Hz de entrada/salida, consumo en W, autonomía.
 - **Historial propio** (los SAI no guardan nada): 24 h / 7 d / 30 d / 1 año con los cortes marcados.
 - **Eventos**: cortes con duración y batería mínima, batería baja, pruebas.
 - **Prueba de batería** con botón y automática cada mes; avisa si la batería se desgasta.
-- **Avisos** a Telegram y/o webhook (ntfy, Gotify, Home Assistant, n8n…), en español o inglés (`NOTIFY_LANG=es`).
+- **Avisos** a Telegram y/o webhook (ntfy, Gotify, Home Assistant, n8n…).
 - **Servidor NUT en 3493** para que Unraid, Synology, Home Assistant o `upsmon` apaguen con batería baja.
 
 ## Instalar

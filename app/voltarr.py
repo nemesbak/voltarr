@@ -59,6 +59,34 @@ T = {
            "test": "🧪 Prueba de batería: {a} V → mínimo {b} V (caída {d} V).",
            "worse": "⚠️ La batería cae más que en la primera prueba ({first} V): se está desgastando.",
            "age": "🔋 Las baterías tienen {age} años: piensa en cambiarlas."},
+    "fr": {"out": "⚡ Coupure de courant : {dev} est sur batterie ({pct} %, ~{rt} min restantes).",
+           "back": "✅ Le courant est revenu après {min} min (batterie minimale {low} %).",
+           "low": "🪫 L'onduleur signale une BATTERIE FAIBLE ({pct} %). Éteignez maintenant.",
+           "lost": "⚠️ Voltarr ne lit plus l'onduleur depuis 3 min : {err}",
+           "test": "🧪 Test batterie : {a} V → min {b} V (chute {d} V).",
+           "worse": "⚠️ La batterie chute plus qu'au premier test ({first} V) : elle s'use.",
+           "age": "🔋 Les batteries ont {age} ans : pensez à les remplacer."},
+    "de": {"out": "⚡ Stromausfall: {dev} läuft auf Akku ({pct} %, noch ~{rt} min).",
+           "back": "✅ Strom ist nach {min} min zurück (Akku mindestens {low} %).",
+           "low": "🪫 Die USV meldet AKKU SCHWACH ({pct} %). Jetzt herunterfahren.",
+           "lost": "⚠️ Voltarr kann die USV seit 3 min nicht lesen: {err}",
+           "test": "🧪 Akkutest: {a} V → min {b} V (Abfall {d} V).",
+           "worse": "⚠️ Der Akku fällt stärker ab als beim ersten Test ({first} V): er verschleißt.",
+           "age": "🔋 Die Akkus sind {age} Jahre alt: bitte austauschen."},
+    "it": {"out": "⚡ Blackout: {dev} è a batteria ({pct} %, ~{rt} min rimasti).",
+           "back": "✅ La corrente è tornata dopo {min} min (batteria minima {low} %).",
+           "low": "🪫 L'UPS segnala BATTERIA SCARICA ({pct} %). Spegni ora.",
+           "lost": "⚠️ Voltarr non legge l'UPS da 3 min: {err}",
+           "test": "🧪 Test batteria: {a} V → min {b} V (calo {d} V).",
+           "worse": "⚠️ La batteria cala più del primo test ({first} V): si sta consumando.",
+           "age": "🔋 Le batterie hanno {age} anni: valuta di sostituirle."},
+    "pt": {"out": "⚡ Corte de energia: {dev} está na bateria ({pct} %, ~{rt} min restantes).",
+           "back": "✅ A energia voltou após {min} min (bateria mínima {low} %).",
+           "low": "🪫 A UPS indica BATERIA FRACA ({pct} %). Desligue agora.",
+           "lost": "⚠️ O Voltarr não consegue ler a UPS há 3 min: {err}",
+           "test": "🧪 Teste de bateria: {a} V → mín {b} V (queda {d} V).",
+           "worse": "⚠️ A bateria cai mais do que no primeiro teste ({first} V): está a desgastar-se.",
+           "age": "🔋 As baterias têm {age} anos: considere substituí-las."},
 }
 
 
@@ -111,10 +139,11 @@ def nut_vars():
 
 
 def nut_cmd(cmd):
-    pw = open(os.path.join(CONFIG, "nut", ".admin_password")).read().strip()
+    user = os.environ.get("NUT_ADMIN_USER", "admin")
+    pw = os.environ.get("NUT_ADMIN_PASSWORD") or open(os.path.join(CONFIG, "nut", ".admin_password")).read().strip()
     with socket.create_connection((NUT_HOST, NUT_PORT), timeout=10) as s:
         f = s.makefile("rw")
-        for line in ("USERNAME admin", f"PASSWORD {pw}", f"INSTCMD {UPS} {cmd}"):
+        for line in (f"USERNAME {user}", f"PASSWORD {pw}", f"INSTCMD {UPS} {cmd}"):
             f.write(line + "\n")
             f.flush()
             r = f.readline().strip()
@@ -267,6 +296,8 @@ _cmds = {"list": None, "t": 0}
 def test_cmd():
     if _cmds["list"] is None or time.time() - _cmds["t"] > 600:
         _cmds["list"], _cmds["t"] = nut_cmds(), time.time()
+    if NUT_HOST not in ("127.0.0.1", "localhost") and not os.environ.get("NUT_ADMIN_PASSWORD"):
+        return None   # remote NUT without an admin password: no tests
     for c in ("test.battery.start.quick", "test.battery.start"):
         if c in _cmds["list"]:
             return c

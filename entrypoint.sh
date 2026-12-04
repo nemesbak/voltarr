@@ -9,6 +9,12 @@ chmod 770 /run/nut /var/state/ups
 
 log() { echo "[voltarr] $*"; }
 
+# Remote mode: the UPS is already served by another NUT server (Synology, a Pi, Unraid's NUT plugin...)
+case "${NUT_HOST:-127.0.0.1}" in 127.0.0.1|localhost) ;; *)
+  log "remote mode: reading UPS '$UPS_NAME' from ${NUT_HOST}:${NUT_PORT:-3493} (no local driver)"
+  exec python3 -u /app/voltarr.py ;;
+esac
+
 # --- 1. ups.conf ------------------------------------------------------------------------------------------
 if [ ! -s "$CONF/ups.conf" ]; then
   if [ -n "${UPS_DRIVER:-}" ]; then

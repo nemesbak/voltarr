@@ -20,7 +20,7 @@
   <Config Name="Telegram bot token" Target="TELEGRAM_BOT_TOKEN" Default="" Mode="" Description="Optional: alerts on outage / power back / low battery / test" Type="Variable" Display="always" Required="false" Mask="true"></Config>
   <Config Name="Telegram chat id" Target="TELEGRAM_CHAT_ID" Default="" Mode="" Description="Optional" Type="Variable" Display="always" Required="false" Mask="false"></Config>
   <Config Name="Webhook URL" Target="WEBHOOK_URL" Default="" Mode="" Description="Optional JSON POST on every alert (ntfy, Gotify, Home Assistant, n8n...)" Type="Variable" Display="always" Required="false" Mask="false"></Config>
-  <Config Name="Alert language" Target="NOTIFY_LANG" Default="en|es" Mode="" Description="en or es" Type="Variable" Display="always" Required="false" Mask="false">en</Config>
+  <Config Name="Alert language" Target="NOTIFY_LANG" Default="en|es|fr|de|it|pt" Mode="" Description="Language of the alerts (the web follows your browser, with a selector)" Type="Variable" Display="always" Required="false" Mask="false">en</Config>
   <Config Name="NUT password" Target="NUT_PASSWORD" Default="monitor" Mode="" Description="Password of the read-only NUT user 'monitor'" Type="Variable" Display="advanced" Required="false" Mask="true">monitor</Config>
   <Config Name="Real battery Ah" Target="BATTERY_AH_REAL" Default="" Mode="" Description="If you replaced the batteries with bigger ones (e.g. 9 instead of 7), runtime is scaled" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Batteries installed" Target="BATTERY_INSTALLED" Default="" Mode="" Description="YYYY-MM-DD: reminds you to replace them after BATTERY_LIFE_YEARS" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
@@ -30,5 +30,8 @@
   <Config Name="Driver (manual)" Target="UPS_DRIVER" Default="" Mode="" Description="Leave empty to auto-detect. e.g. usbhid-ups, nutdrv_qx, riello_usb, blazer_usb" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="Driver options" Target="UPS_OPTIONS" Default="" Mode="" Description="Extra ups.conf lines separated by ';'" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="UPS name" Target="UPS_NAME" Default="ups" Mode="" Description="NUT name (ups@IP:3493)" Type="Variable" Display="advanced" Required="false" Mask="false">ups</Config>
+  <Config Name="Remote NUT host" Target="NUT_HOST" Default="" Mode="" Description="Leave empty (UPS on this server's USB). Set it to read a UPS already served by another NUT server; then no USB device is needed" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Remote NUT port" Target="NUT_PORT" Default="3493" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="false">3493</Config>
+  <Config Name="Remote NUT admin password" Target="NUT_ADMIN_PASSWORD" Default="" Mode="" Description="Optional, remote mode only: enables the battery test button (user NUT_ADMIN_USER, default admin)" Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
   <Config Name="TZ" Target="TZ" Default="Europe/Madrid" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="false">Europe/Madrid</Config>
 </Container>
